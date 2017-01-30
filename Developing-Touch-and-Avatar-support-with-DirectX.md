@@ -20,9 +20,9 @@ Texture data is saved in standard .dds files with format RGB24, DXT1 or DXT5. Se
 
 ### Conversion to left-handed, part 1: Vertices
 
-We have to deal with a transition from the right handed OpenGL system to the left handed of DirectX. While DirectX is certainly capable of using right-handed orientation also, it is still common to use DirectX in as left-handed system. That is also the case for ShadedPath engine. Of course, if you are Using DirectX with right-handed orientation, just don't use the transformations described here. Also, if your setup differs from mine, you will have to adapt the transformations slightly to accommodate. Shaded Path uses this system: Positive X to the right, positive Y to the top, positive Z into the screen (away from you). HMD and touch controllers will start with a look-at vector of (0, 0, 1) when an application starts and no movement has been applied.
+We have to deal with a transition from the right handed OpenGL system to the left handed of DirectX. While DirectX is certainly capable of using right-handed orientation also, it is still common to use DirectX for a left-handed system. That is also the case for ShadedPath engine. Of course, if you are Using DirectX with right-handed orientation, just don't use the transformations described here. Also, if your setup differs from mine, you will have to adapt the transformations slightly to accommodate. Shaded Path uses this system: Positive X to the right, positive Y to the top, positive Z into the screen (away from you). HMD and touch controllers will start with a look-at vector of (0, 0, 1) when an application starts and no movement has been applied.
 
 * flip z coordinate of all vertices
-* change triangle orientation by flipping 2nd and 3rd index for every triangle in the index buffer.
+* change triangle orientation by swapping 2nd and 3rd index for every triangle in the index buffer.
 
 ...to be continued
