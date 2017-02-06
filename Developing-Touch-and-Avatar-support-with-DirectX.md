@@ -28,9 +28,9 @@ The following is applied before the mesh data read from Oculus is written to dis
 * inverse bind poses never need to be recalculated, so they are also stored on disk. But their calculation must be corrected for left handed system: The DirectX code mimics the calculation of bind matrices from Mirror.cpp, except that the resulting matrix is scaled with a z-inverting scale matrix:
 
 
-    XMMATRIX fixScale = XMMatrixScaling(1.0f, 1.0f, -1.0f);
+`    XMMATRIX fixScale = XMMatrixScaling(1.0f, 1.0f, -1.0f);`
 
-    bind = fixScale * bind * fixScale;
+    `bind = fixScale * bind * fixScale;`
 
 
 
