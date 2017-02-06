@@ -29,7 +29,6 @@ The following is applied before the mesh data read from Oculus is written to dis
 
 
 `    XMMATRIX fixScale = XMMatrixScaling(1.0f, 1.0f, -1.0f);`
-
     `bind = fixScale * bind * fixScale;`
 
 
