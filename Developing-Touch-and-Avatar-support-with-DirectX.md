@@ -18,7 +18,7 @@ I decided to save all asset data in binary files and the app can decide if the d
 
 Texture data is saved in standard .dds files with format RGB24, DXT1 or DXT5. See method writeOVRTexture(). Mesh data is saved in the custom binary format of ShadedPath engine. It is a straightforward format and should be easy to understand if you look at the code in writeOVRMesh().
 
-### Conversion to left-handed, part 1: Vertices
+### Conversion to left-handed, part 1: Vertices and Bind Poses
 
 We have to deal with a transition from the right handed OpenGL system to the left handed of DirectX. While DirectX is certainly capable of using right-handed orientation also, it is still common to use DirectX for a left-handed system. That is also the case for ShadedPath engine. Of course, if you are Using DirectX with right-handed orientation, just don't use the transformations described here. Also, if your setup differs from mine, you will have to adapt the transformations slightly to accommodate. Shaded Path uses this system: Positive X to the right, positive Y to the top, positive Z into the screen (away from you). HMD and touch controllers will start with a look-at vector of (0, 0, 1) when an application starts and no movement has been applied.
 
@@ -31,6 +31,7 @@ The following is applied before the mesh data read from Oculus is written to dis
 `    XMMATRIX fixScale = XMMatrixScaling(1.0f, 1.0f, -1.0f);`
     `bind = fixScale * bind * fixScale;`
 
+### Conversion to left-handed, part 2: Updating Poses
 
 
 ...to be continued
