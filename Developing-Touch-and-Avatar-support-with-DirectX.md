@@ -25,6 +25,7 @@ We have to deal with a transition from the right handed OpenGL system to the lef
 The following is applied before the mesh data read from Oculus is written to disk:
 * flip z coordinate of all vertices
 * change triangle orientation by swapping 2nd and 3rd index for every triangle in the index buffer.
+* computeWorldPose() needs to multiply the parent pose with the one from the child. We need to flip operands compared to the version in Mirror.cpp
 * inverse bind poses never need to be recalculated, so they are also stored on disk. But their calculation must be corrected for left handed system: The DirectX code mimics the calculation of bind matrices from Mirror.cpp, except that the resulting matrix is scaled with a z-inverting scale matrix:
 
 
@@ -33,5 +34,12 @@ The following is applied before the mesh data read from Oculus is written to dis
 
 ### Conversion to left-handed, part 2: Updating Poses
 
+Maybe you are familiar with keyframe animation: An animated bone structure is defined by specifying the rotations at each joint in certain time intervals. Any intermediate animation between the keyframes is interpolated. Usually it is a lot of work to define and calculate the keyframe rotation data, even more so if multiple animations get mixed together. The good news: for touch controller and hands is you don't need to do that yourself. Oculus will send you updates for every joint in all the bone hierarchies of touch and hand controllers. This has nothing to do with what is happening on your screen or the HMD. As soon as the touch controllers are recognized by the sensors you will get the data.
 
-...to be continued
+There is no need to recalculate the rotations according to the parent hierarchy as you would normally need to for keyframe animation. Oculus has this already done. All you need to do is multiply the joint rotation you  get as live data with the inverse bind pose and you get the final position of your bone in model space.
+
+During that process you have to convert for left-handed again:
+
+* computeWorldPose() needs to multiply the parent pose with the one from the child. We need to flip operands compared to the version in Mirror.cpp
+* for the final top-level rotation that puts the whole model in world pose we have to modify the rotation quaternion we get from Oculus by negating x and y. See VR.updateAvatar()
+
